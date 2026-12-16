@@ -1,0 +1,12 @@
+[package]
+name = "enose_rust_core"
+version = "0.1.0"
+edition = "2021"
+description = "Rust-accelerated DSP and PINN metrics backend for EAS SPS Dashboard (Kelompok 4)"
+
+[lib]
+name = "enose_rust_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }

@@ -1,0 +1,248 @@
+{
+  "dataset": {
+    "name": "UCI 270 - Gas Sensor Array Drift Dataset at Different Concentrations",
+    "doi": "10.24432/C5MK6M",
+    "n_samples": 13910,
+    "n_features": 128,
+    "missing_nan": 0,
+    "vergara_table_exact_match": true,
+    "delta_r_nonpositive_total": 845,
+    "class_mapping": {
+      "1": {
+        "gas_id": "Etanol",
+        "total": 2565,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 600.0
+      },
+      "2": {
+        "gas_id": "Etilena",
+        "total": 2926,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0
+      },
+      "3": {
+        "gas_id": "Amonia",
+        "total": 1641,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 1000.0
+      },
+      "4": {
+        "gas_id": "Asetaldehida",
+        "total": 1936,
+        "conc_min_ppmv": 2.5,
+        "conc_max_ppmv": 300.0
+      },
+      "5": {
+        "gas_id": "Aseton",
+        "total": 3009,
+        "conc_min_ppmv": 10.0,
+        "conc_max_ppmv": 1000.0
+      },
+      "6": {
+        "gas_id": "Toluena",
+        "total": 1833,
+        "conc_min_ppmv": 1.0,
+        "conc_max_ppmv": 230.0
+      }
+    }
+  },
+  "part_b1_ema_iir": {
+    "0.001": {
+      "tau_samples": 999.5,
+      "tau_sec_100hz": 9.995,
+      "fc_hz_100hz": 0.0159,
+      "scipy_max_abs_err": 3.207156762385921e-14,
+      "pearson_r_up_vs_dR": 0.9334,
+      "pearson_r_std": 0.0322,
+      "median_ema_over_alpha_to_dR": 0.3321
+    },
+    "0.01": {
+      "tau_samples": 99.5,
+      "tau_sec_100hz": 0.995,
+      "fc_hz_100hz": 0.16,
+      "scipy_max_abs_err": 1.0791367799356522e-13,
+      "pearson_r_up_vs_dR": 0.7697,
+      "pearson_r_std": 0.124,
+      "median_ema_over_alpha_to_dR": 0.0608
+    },
+    "0.1": {
+      "tau_samples": 9.49,
+      "tau_sec_100hz": 0.0949,
+      "fc_hz_100hz": 1.6784,
+      "scipy_max_abs_err": 3.2240876635114546e-13,
+      "pearson_r_up_vs_dR": 0.6202,
+      "pearson_r_std": 0.2367,
+      "median_ema_over_alpha_to_dR": 0.0092
+    }
+  },
+  "baseline_drift_fig5": {
+    "svm_train_b1_acc_pct": {
+      "2": 71.3,
+      "3": 52.33,
+      "4": 36.02,
+      "5": 19.29,
+      "6": 31.65,
+      "7": 32.36,
+      "8": 20.41,
+      "9": 34.26,
+      "10": 40.75
+    },
+    "svm_train_b12_acc_pct": {
+      "3": 93.44,
+      "4": 86.34,
+      "5": 89.85,
+      "6": 49.83,
+      "7": 44.73,
+      "8": 24.15,
+      "9": 60.43,
+      "10": 38.47
+    },
+    "pca_svd_max_err_vs_sklearn": 1.7708057242771247e-14,
+    "pca_explained_variance_ratio": [
+      0.9635,
+      0.0274
+    ]
+  },
+  "part_b2_b3_pinn": {
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "summary_across_6_gases_b3_10": {
+      "data_only_mlp": {
+        "mean_rrmse": 1.0522,
+        "median_rrmse": 0.8466,
+        "mean_log_rmse": 2.1936
+      },
+      "pinn_default": {
+        "mean_rrmse": 0.6122,
+        "median_rrmse": 0.5231,
+        "mean_log_rmse": 0.7053
+      },
+      "pinn_no_smooth": {
+        "mean_rrmse": 0.6268,
+        "median_rrmse": 0.5471,
+        "mean_log_rmse": 0.7265
+      },
+      "pinn_high_smooth": {
+        "mean_rrmse": 0.6556,
+        "median_rrmse": 0.5368,
+        "mean_log_rmse": 0.7084
+      },
+      "pinn_low_phys": {
+        "mean_rrmse": 0.6723,
+        "median_rrmse": 0.563,
+        "mean_log_rmse": 0.654
+      }
+    },
+    "per_gas_b3_10": {
+      "Ethanol": {
+        "name_id": "Etanol",
+        "n_total": 2565,
+        "n_train_b12": 203,
+        "n_val_b12": 51,
+        "data_only_b3_10_rrmse_mean": 2.5208,
+        "data_only_b3_10_rrmse_std": 0.1033,
+        "pinn_b3_10_rrmse_mean": 0.6887,
+        "pinn_b3_10_rrmse_std": 0.0792,
+        "data_only_b3_10_log_rmse": 1.0304,
+        "pinn_b3_10_log_rmse": 0.7271,
+        "worsened_batches_rrmse": [
+          10
+        ]
+      },
+      "Ethylene": {
+        "name_id": "Etilena",
+        "n_total": 2926,
+        "n_train_b12": 345,
+        "n_val_b12": 87,
+        "data_only_b3_10_rrmse_mean": 0.5014,
+        "data_only_b3_10_rrmse_std": 0.036,
+        "pinn_b3_10_rrmse_mean": 0.5464,
+        "pinn_b3_10_rrmse_std": 0.0187,
+        "data_only_b3_10_log_rmse": 0.5975,
+        "pinn_b3_10_log_rmse": 0.5908,
+        "worsened_batches_rrmse": [
+          4,
+          7,
+          8,
+          10
+        ]
+      },
+      "Ammonia": {
+        "name_id": "Amonia",
+        "n_total": 1641,
+        "n_train_b12": 146,
+        "n_val_b12": 37,
+        "data_only_b3_10_rrmse_mean": 0.7153,
+        "data_only_b3_10_rrmse_std": 0.0743,
+        "pinn_b3_10_rrmse_mean": 1.1454,
+        "pinn_b3_10_rrmse_std": 0.0662,
+        "data_only_b3_10_log_rmse": 1.6702,
+        "pinn_b3_10_log_rmse": 0.6808,
+        "worsened_batches_rrmse": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "Acetaldehyde": {
+        "name_id": "Asetaldehida",
+        "n_total": 1936,
+        "n_train_b12": 111,
+        "n_val_b12": 28,
+        "data_only_b3_10_rrmse_mean": 0.8821,
+        "data_only_b3_10_rrmse_std": 0.0405,
+        "pinn_b3_10_rrmse_mean": 0.4038,
+        "pinn_b3_10_rrmse_std": 0.0088,
+        "data_only_b3_10_log_rmse": 4.0485,
+        "pinn_b3_10_log_rmse": 0.7711,
+        "worsened_batches_rrmse": []
+      },
+      "Acetone": {
+        "name_id": "Aseton",
+        "n_total": 3009,
+        "n_train_b12": 482,
+        "n_val_b12": 120,
+        "data_only_b3_10_rrmse_mean": 0.8317,
+        "data_only_b3_10_rrmse_std": 0.0161,
+        "pinn_b3_10_rrmse_mean": 0.3893,
+        "pinn_b3_10_rrmse_std": 0.005,
+        "data_only_b3_10_log_rmse": 3.6474,
+        "pinn_b3_10_log_rmse": 0.5222,
+        "worsened_batches_rrmse": []
+      },
+      "Toluene": {
+        "name_id": "Toluena",
+        "n_total": 1833,
+        "n_train_b12": 63,
+        "n_val_b12": 16,
+        "data_only_b3_10_rrmse_mean": 0.8616,
+        "data_only_b3_10_rrmse_std": 0.0631,
+        "pinn_b3_10_rrmse_mean": 0.4998,
+        "pinn_b3_10_rrmse_std": 0.0072,
+        "data_only_b3_10_log_rmse": 2.1679,
+        "pinn_b3_10_log_rmse": 0.9399,
+        "worsened_batches_rrmse": [
+          9
+        ]
+      }
+    },
+    "ambiguity_diagnosis_b3": {
+      "mean_ortho_drift_err_norm": 0.4325,
+      "mean_parallel_drift_err_norm": 0.9998,
+      "ratio_parallel_to_ortho": 2.31,
+      "corr_neg_delta_kappa_vs_bias_log": 0.9984
+    }
+  },
+  "figures_generated": [
+    "results/figures/fig1_drift_baseline.png",
+    "results/figures/fig2_ema_iir_analysis.png",
+    "results/figures/fig3_rrmse_per_batch_6gas.png",
+    "results/figures/fig4_drift_trajectories_beta.png",
+    "results/figures/fig5_ambiguity_failure_analysis.png",
+    "results/figures/fig6_ablation_summary.png"
+  ]
+}

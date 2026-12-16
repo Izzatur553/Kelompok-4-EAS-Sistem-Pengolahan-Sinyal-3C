@@ -1,0 +1,38 @@
+{
+  "sample_used": {
+    "lab": "eth-1",
+    "sample_id": 3,
+    "exp": 102
+  },
+  "dft": {
+    "window": "hann",
+    "duration_s": 130.0,
+    "freq_resolution_hz": 0.007692307692307693,
+    "fb_hz": 0.07692307692307693,
+    "f2_hz": 0.14615384615384616,
+    "f3_hz": 0.2230769230769231
+  },
+  "anti_aliasing_fir": {
+    "numtaps": 101,
+    "cutoff_hz": 1.7999999999999998,
+    "new_nyquist_hz": 2.5,
+    "max_gain_above_nyquist_db": -57.09736757584267
+  },
+  "scipy_verification": {
+    "butter_lp_coeff_max_err": 2.220446049250313e-16,
+    "butter_lp_filtfilt_mae": 5.988357056636644e-09,
+    "butter_lp_filtfilt_max_err": 8.932606654354913e-09,
+    "butter_hp_coeff_max_err": 1.3322676295501878e-15,
+    "butter_hp_filtfilt_mae": 3.6610011572448366e-13,
+    "butter_hp_filtfilt_max_err": 1.5327405143705786e-12,
+    "welch_psd_rel_err": 0.0011073052528780662,
+    "decimate_25_to_5_corr": 0.9999953460860923,
+    "decimate_25_to_5_mae": 8.582542934461307e-05
+  },
+  "feature_reconstruction_s1": {
+    "alf_corr": 0.9488415888388443,
+    "alf_mae": 0.08057345103507102,
+    "ahf_corr": 0.6241210344534045,
+    "ahf_mae": 0.0017050631107101385
+  }
+}
